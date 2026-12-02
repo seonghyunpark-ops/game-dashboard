@@ -43,6 +43,8 @@ export const ADMIN_EMAILS = [
   "juyi.kim@theant.kr",
   "hyerin.kim@theant.kr",
   "seonghyun.park@theant.kr",
+  // 2026-12-02 블랙님 요청: 외부 열람 계정(읽기 전용). Google 기본 이메일 표기는 Dorying.com@gmail.com.
+  "dorying.com@gmail.com",
 ];
 
 export const SOURCES = {
