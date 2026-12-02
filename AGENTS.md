@@ -55,6 +55,7 @@ Firebase(Firestore)에 쌓인 게임 데이터를 실시간으로 보는 정적 
 
 ## Cutline 사용량 (2026-10-29)
 - 관리 이메일은 위의 회사 계정 5명만 허용한다. 이전 개인 Gmail 계정은 허용 목록에서 제거했다.
+- 2026-12-02 예외: 블랙님 요청으로 외부 열람 계정 `dorying.com@gmail.com`(Google 기본 표기 `Dorying.com@gmail.com`)을 전체 대시보드 열람용으로 추가했다. Firestore 규칙은 대소문자 두 표기를 모두 넣는다. GA는 blaiva 속성 뷰어만 부여했다.
 - Cutline은 `SOURCES`에 넣지 않는 별도 사용량 탭이다. `cutline.js`에서 기본 프로젝트 `hazel-form-493202-a1`의 `session.user().getIdToken()`을 Bearer로 전달한다.
 - 읽기 전용 API: `https://asia-northeast3-cutline-antstudio.cloudfunctions.net/cutlineUsageDashboard`. 백엔드는 기본 프로젝트 토큰과 검증된 회사 이메일 5명을 검사한다. Cutline의 별도 OAuth 세션 연결은 필요하지 않다.
 - 저장 용량·객체 수, 이번 달 전송량·월말 예측, 서비스별 추정 비용, 공식 요금 기준·확인일, Firebase 최신 업데이트를 표시한다. 수집 실패와 미수집은 0으로 표시하지 않는다. 추정 비용은 최종 청구액이 아니다.

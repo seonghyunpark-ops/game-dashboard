@@ -4,7 +4,7 @@ service cloud.firestore {
     // 검증된 대시보드 관리자 5명만 목록 조회.
     function isOwner() {
       return request.auth != null
-        && request.auth.token.email in ['hc.lee@theant.kr', 'hyunjin.kim@theant.kr', 'juyi.kim@theant.kr', 'hyerin.kim@theant.kr', 'seonghyun.park@theant.kr']
+        && request.auth.token.email in ['hc.lee@theant.kr', 'hyunjin.kim@theant.kr', 'juyi.kim@theant.kr', 'hyerin.kim@theant.kr', 'seonghyun.park@theant.kr', 'dorying.com@gmail.com', 'Dorying.com@gmail.com']
         && request.auth.token.email_verified == true;
     }
 

@@ -4,13 +4,13 @@ import { createUsageLoader, renderUsage, formatBytes } from './cutline.js';
 import { ADMIN_EMAILS } from './config.js';
 import { readdir, readFile } from 'node:fs/promises';
 
-test('UI and every dashboard rule contain exactly the requested five admins', async () => {
-  const expected = ['hc.lee@theant.kr','hyunjin.kim@theant.kr','juyi.kim@theant.kr','hyerin.kim@theant.kr','seonghyun.park@theant.kr'].sort();
+test('UI and every dashboard rule contain exactly the requested admins', async () => {
+  const expected = ['hc.lee@theant.kr','hyunjin.kim@theant.kr','juyi.kim@theant.kr','hyerin.kim@theant.kr','seonghyun.park@theant.kr','dorying.com@gmail.com'].sort();
   assert.deepEqual([...ADMIN_EMAILS].sort(), expected);
   for (const name of await readdir(new URL('./rules/', import.meta.url))) {
     if (!name.endsWith('.rules')) continue;
     const text = await readFile(new URL(`./rules/${name}`, import.meta.url), 'utf8');
-    const emails = [...new Set(text.match(/[a-z.0-9]+@[a-z.]+/g) || [])].sort();
+    const emails = [...new Set((text.match(/[A-Za-z.0-9]+@[a-z.]+/g) || []).map(e => e.toLowerCase()))].sort();
     assert.deepEqual(emails, expected, name);
     assert.ok(!text.includes('OWNER_EMAIL'), name);
   }
